@@ -3,8 +3,39 @@
   "name": "cuitrade76",
   "main": "worker/index.ts",
   "compatibility_date": "2026-08-04",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/auth/*",
+      "/api/consultation",
+      "/api/consultation/status"
+    ]
+  },
+  "vars": {
+    "TRADE_AI_ENABLED": "true",
+    "TRADE_AI_FREE_ACCOUNT_CONFIRMED": "true"
+  },
+  "ai": {
+    "binding": "AI"
+  },
   "d1_databases": [
-    { "binding": "DB", "database_name": "aivexa-members", "database_id": "8fae983b-2280-47a2-8b3e-df22ddcaab48" }
-  ]
+    {
+      "binding": "DB",
+      "database_name": "aivexa-members",
+      "database_id": "8fae983b-2280-47a2-8b3e-df22ddcaab48"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "TRADE_AI_RATE",
+      "namespace_id": "784701612",
+      "simple": {
+        "limit": 3,
+        "period": 60
+      }
+    }
+  ],
+  "keep_vars": true
 }

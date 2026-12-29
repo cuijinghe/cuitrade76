@@ -1,4 +1,6 @@
-interface Env {
+import {handleConsultation, type ConsultationEnv} from './consultation';
+
+interface Env extends ConsultationEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   DB: any;
   KAKAO_REST_API_KEY: string;
@@ -16,6 +18,7 @@ const ORIGIN = 'https://aivexa.co.kr';
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === '/api/consultation' || url.pathname === '/api/consultation/status') return handleConsultation(request, env);
     if (!url.pathname.startsWith('/api/auth/')) return env.ASSETS.fetch(request);
     try {
       await ensureSchema(env.DB);

@@ -20,6 +20,7 @@ import PrivacyPage from './pages/PrivacyPage';
 import PricingPage from './pages/PricingPage';
 import LoginPage from './pages/LoginPage';
 import AccountPage from './pages/AccountPage';
+import TradeSite, { resolveTradeRoute } from './trade/TradeSite';
 
 const INITIAL_INQUIRIES: Inquiry[] = [];
 
@@ -562,10 +563,16 @@ function AppContent() {
   );
 }
 
+function SiteRouter() {
+  const location = useLocation();
+  const route = resolveTradeRoute(location.pathname);
+  return route ? <TradeSite {...route} /> : <AppContent />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <AppContent />
+      <SiteRouter />
     </BrowserRouter>
   );
 }
