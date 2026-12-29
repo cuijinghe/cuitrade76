@@ -11,7 +11,7 @@ let calls=0,permit=true,fail=false;
 const env={TRADE_AI_ENABLED:'true',TRADE_AI_FREE_ACCOUNT_CONFIRMED:'true',
   DB:{prepare:sql=>({bind:(...args)=>({first:async()=>db.prepare(sql).get(...args)??null})})},
   TRADE_AI_RATE:{limit:async()=>({success:permit})},
-  AI:{run:async(model,input)=>{calls++;assert.equal(model,AI_MODEL);assert.equal(input.max_completion_tokens,OUTPUT_CAP);assert.equal(input.store,false);assert.equal(input.tool_choice,'none');assert.equal(input.messages.length,2);if(fail)throw Error('mock provider failure');return {choices:[{message:{content:'Mock business answer'},finish_reason:'stop'}]};}}
+  AI:{run:async(model,input)=>{calls++;assert.equal(model,AI_MODEL);assert.equal(input.max_completion_tokens,OUTPUT_CAP);assert.equal(input.store,false);assert.equal(input.tool_choice,'none');assert.equal(input.chat_template_kwargs.enable_thinking,false);assert.equal(input.messages.length,2);if(fail)throw Error('mock provider failure');return {choices:[{message:{content:'Mock business answer'},finish_reason:'stop'}]};}}
 };
 const origin='https://aivexa.co.kr';
 const payload={question:'Can you help find a Korean supplier?',locale:'en',consent:true};

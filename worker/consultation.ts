@@ -55,7 +55,7 @@ export async function handleConsultation(request:Request,env:ConsultationEnv):Pr
     const locale=input.locale as ConsultationLocale;
     const userText=JSON.stringify({previousQuestion:typeof history==='string'?history:'',currentQuestion:question});
     // No provider retries; a failed inference still counts toward the conservative daily cap.
-    const result:any=await env.AI!.run(AI_MODEL,{messages:[{role:'system',content:`${policy}\nLanguage: ${languageNames[locale]}\nPublic facts: ${publicFacts}`},{role:'user',content:userText}],max_completion_tokens:OUTPUT_CAP,temperature:0.2,stream:false,store:false,n:1,tool_choice:'none'});
+    const result:any=await env.AI!.run(AI_MODEL,{messages:[{role:'system',content:`${policy}\nLanguage: ${languageNames[locale]}\nPublic facts: ${publicFacts}`},{role:'user',content:userText}],max_completion_tokens:OUTPUT_CAP,temperature:0.2,stream:false,store:false,n:1,tool_choice:'none',chat_template_kwargs:{enable_thinking:false}});
     const answer=result?.choices?.[0]?.message?.content??result?.response;
     if(typeof answer!=='string'||!answer.trim()||answer.length>4000||/<\/?(?:think|analysis)>|<\|(?:channel|start|end)\|>/i.test(answer)||['content_filter','length','tool_calls'].includes(result?.choices?.[0]?.finish_reason))return json({error:'unavailable'},503);
     return json({answer:answer.trim(),mode:'ai'});
